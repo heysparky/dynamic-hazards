@@ -32,6 +32,15 @@ These are the agreed design. Ask before changing a number.
 - Active fuel next to a burning square catches without a roll. If several are next to it, one random one catches, and a second only if that square's spread roll succeeds. Static fuel only burns if fire spreads into its square.
 - A creature that enters a burning square, or starts its turn in one, becomes Burning: 1d4 fire damage at the start of each of its turns.
 
+## How the code works
+
+- `main.js` only connects hooks. `src/rules.js` holds the rules as plain functions with no Foundry in them, so they can be tested with node. `src/fire.js` has the actor and its squares, `src/combat.js` the tracker entry and the turn, `src/spread-window.js` the GM's confirm step, and `src/controls.js` the buttons and settings.
+- A fire is a world NPC actor with the flag `fire: { burnRate, spreadOn }`. Its squares on a scene are the tokens of that actor.
+- The combat entry has an actor and a scene but no token, so it outlives any one square. Adding a burning square to combat is turned into that entry. Its `lastRound` flag stops a fire acting twice in a round.
+- The scene flag `burned` lists squares that have burned, as `<level>_<row>_<column>`. Removing a fire token by any means adds its square.
+- "One random neighbor" means one that is free to burn: not burning, not burned, inside the scene. This matches the simulations behind the fire rules.
+- The fire's tokens set the dnd5e flags `lockSize` and `lockScale`. Without them the system shrinks a Tiny creature's token to half a square.
+
 ## Working here
 
 - Run `bash scripts/check.sh` before handing work back. CI runs the same checks on every push and pull request. Everything above "This repo's own checks" is shared with the user's other Foundry repos, so a change there has to go to all of them.
