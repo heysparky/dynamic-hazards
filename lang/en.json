@@ -1,5 +1,40 @@
 {
   "DYNAMIC_HAZARDS": {
-    "Title": "Dynamic Hazards"
+    "Title": "Dynamic Hazards",
+    "Fire": {
+      "Name": "Fire"
+    },
+    "Controls": {
+      "Light": "Light a Fire",
+      "ClearBurned": "Clear Burned Squares"
+    },
+    "ClearBurned": {
+      "Question": "Let every square on this map that has already burned catch fire again?"
+    },
+    "Spread": {
+      "Title": "The Fire Spreads",
+      "Where": "{fire} on {scene}",
+      "Count": "Squares about to catch fire: {count}",
+      "Hint": "Orange squares will catch fire. Click squares on the map to add or remove them. Dark squares have already burned and only burn again if you add them.",
+      "Confirm": "Spread",
+      "None": "No Spread"
+    },
+    "Settings": {
+      "Title": "Fire Settings",
+      "BurnRate": "HP lost each round",
+      "BurnRateHint": "Every burning square loses this much on the fire's turn.",
+      "SpreadOn": "Spreads on",
+      "SpreadOnHint": "Each square rolls a d20 on the fire's turn and spreads on this number or higher.",
+      "Save": "Save"
+    },
+    "Notify": {
+      "AlreadyBurning": "That square is already burning.",
+      "FireOut": "{fire} is out.",
+      "ManySquares": "This map now has {count} or more burning squares, which may slow down some computers.",
+      "NeedsGrid": "Fires need a map with a grid.",
+      "NoSpread": "{fire} burns down but does not spread.",
+      "NothingBurned": "No squares on this map have burned.",
+      "TurnFailed": "The fire's turn could not be finished. The browser console has the details."
+    }
   }
 }
